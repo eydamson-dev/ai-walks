@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-22)
 
 Published for a few hours on 2026-12-22 as *Demo Pilot*. If you installed that, remove it and install AI Walks.
 
