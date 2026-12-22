@@ -21,6 +21,10 @@ const DEFAULT_MASK = [
 ];
 
 /** The browser this project started: { pid, port, id }. `id` is unique per browser, so a reused port is noticed. */
+/** Connects to the demo's browser. Playwright's scratch folder goes in ours: left to itself it adds one to the temp folder per screen. */
+const connect = (cfg, port) =>
+  load("playwright-core").chromium.connectOverCDP(`http://127.0.0.1:${port}`, { artifactsDir: path.join(cfg.out, "artifacts") });
+
 const recordFile = (cfg) => path.join(cfg.out, "browser.json");
 const readRecord = (cfg) => {
   try {
@@ -114,8 +118,7 @@ async function stop(cfg = loadConfig()) {
   if (running && !running.own) return console.log("browser: not started by this project's demo, left open");
   if (!running && !readRecord(cfg)) return console.log("browser: not started by ai-walks");
   if (running) {
-    const { chromium } = load("playwright-core");
-    const browser = await chromium.connectOverCDP(`http://127.0.0.1:${running.port}`);
+    const browser = await connect(cfg, running.port);
     const session = await browser.newBrowserCDPSession();
     await session.send("Browser.close").catch(() => undefined);
   }
@@ -310,13 +313,12 @@ async function pickPage(browser, cfg, own) {
 }
 
 async function run(steps, cfg = loadConfig()) {
-  const { chromium } = load("playwright-core");
   const running = await find(cfg);
   if (!running) {
     console.log('ERROR the browser is not running: run "ai-walks start" first');
     process.exit(1);
   }
-  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${running.port}`);
+  const browser = await connect(cfg, running.port);
   const page = await pickPage(browser, cfg, running.own);
   page.setDefaultTimeout(15000);
   await page.addInitScript(tagPasswords);

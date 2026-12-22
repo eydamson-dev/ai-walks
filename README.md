@@ -37,7 +37,7 @@ You watch, ask questions, and say what to keep, change or remove. Works with any
 
 You need **Claude Code** and **Node.js 22.12 or newer**, on Linux, macOS or Windows.
 
-> Tested on Linux and Windows 11. macOS is built in but not yet tried on a real machine: please report what you find.
+> Tested on Linux (Fedora KDE, Ubuntu 24.04 desktop) and Windows 11. macOS is built in but not yet tried on a real machine: please report what you find.
 
 **1. Install.** Pick one way.
 
@@ -227,7 +227,8 @@ claude plugin update ai-walks@eydamson
 ```
 
 **Remove:** the same way as installing, with `uninstall.sh` or `uninstall.ps1` instead of `install.sh` or
-`install.ps1`. It removes the plugin and the downloaded browser, and leaves your projects' settings and notes alone.
+`install.ps1`. It closes an open demo, removes the plugin and everything it downloaded, and leaves your projects' settings
+and notes alone. On Ubuntu, if you added the sandbox rule, it prints the command that removes it.
 
 ## FAQ
 
