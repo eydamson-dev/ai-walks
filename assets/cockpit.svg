@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 470" role="img" aria-label="The app fills the screen with numbered boxes and a caption; the previous version and the topics sit in the bottom right corner">
+  <style>.t{font-family:"Inter","Segoe UI","Helvetica Neue","Noto Sans",Arial,sans-serif}</style>
+  <rect width="1280" height="470" rx="24" fill="#1c1917"/>
+  <text class="t" x="48" y="50" font-size="15" font-weight="700" letter-spacing="3" fill="#fdba74">YOUR APP, WITH THE PANELS IN THE CORNER</text>
+  <rect x="48" y="70" width="1184" height="350" rx="14" fill="#fff"/>
+  <path d="M62 70h138v350H62a14 14 0 0 1-14-14V84a14 14 0 0 1 14-14z" fill="#f5f5f4"/>
+  <g fill="#d6d3d1"><rect x="68" y="96" width="92" height="12" rx="6"/><rect x="68" y="126" width="74" height="10" rx="5"/><rect x="68" y="150" width="84" height="10" rx="5"/><rect x="68" y="174" width="66" height="10" rx="5"/></g>
+  <rect x="228" y="92" width="190" height="20" rx="6" fill="#1c1917"/>
+  <g fill="#fafaf9" stroke="#e7e5e4"><rect x="228" y="136" width="180" height="70" rx="10"/><rect x="424" y="136" width="180" height="70" rx="10"/><rect x="620" y="136" width="180" height="70" rx="10"/></g>
+  <g fill="#d6d3d1"><rect x="244" y="152" width="60" height="9" rx="4"/><rect x="440" y="152" width="60" height="9" rx="4"/><rect x="636" y="152" width="60" height="9" rx="4"/></g>
+  <g fill="#44403c"><rect x="244" y="172" width="84" height="16" rx="5"/><rect x="440" y="172" width="54" height="16" rx="5"/><rect x="636" y="172" width="70" height="16" rx="5"/></g>
+  <g fill="#e7e5e4"><rect x="228" y="262" width="572" height="1"/><rect x="228" y="306" width="572" height="1"/><rect x="228" y="350" width="572" height="1"/></g>
+  <g fill="#d6d3d1"><rect x="244" y="236" width="100" height="12" rx="6"/><rect x="244" y="279" width="124" height="12" rx="6"/><rect x="244" y="323" width="90" height="12" rx="6"/></g>
+  <g fill="#1c1917"><rect x="728" y="230" width="60" height="24" rx="6"/><rect x="728" y="273" width="60" height="24" rx="6"/><rect x="728" y="317" width="60" height="24" rx="6"/></g>
+  <g class="t" font-size="12" font-weight="800" fill="none">
+    <rect x="222" y="130" width="584" height="82" rx="12" stroke="#f97316" stroke-width="3"/>
+    <rect x="234" y="120" width="84" height="20" rx="10" fill="#f97316"/><text x="276" y="134" text-anchor="middle" fill="#fff">1  totals</text>
+    <rect x="722" y="267" width="72" height="36" rx="8" stroke="#f97316" stroke-width="3"/>
+    <rect x="642" y="275" width="72" height="20" rx="10" fill="#f97316"/><text x="678" y="289" text-anchor="middle" fill="#fff">2  open</text>
+  </g>
+  <rect x="330" y="378" width="370" height="28" rx="9" fill="#1c1917"/><text class="t" x="515" y="397" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Customers, with the new Open button.</text>
+  <g class="t">
+    <rect x="946" y="92" width="270" height="182" rx="10" fill="#0b1220" stroke="#1f2b40"/>
+    <rect x="958" y="102" width="56" height="17" rx="8.5" fill="#475569"/><text x="986" y="114.500" text-anchor="middle" font-size="9.500" font-weight="800" fill="#fff">BEFORE</text>
+    <text x="1022" y="115" font-size="12" font-weight="600" fill="#e5edf7">Customers · last demo</text>
+    <rect x="958" y="128" width="246" height="136" rx="4" fill="#fff"/><rect x="958" y="128" width="42" height="136" rx="4" fill="#f5f5f4"/>
+    <rect x="1012" y="140" width="64" height="9" rx="4" fill="#1c1917"/>
+    <g fill="#fafaf9" stroke="#e7e5e4"><rect x="1012" y="158" width="56" height="28" rx="5"/><rect x="1075" y="158" width="56" height="28" rx="5"/><rect x="1138" y="158" width="56" height="28" rx="5"/></g>
+    <g fill="#e7e5e4"><rect x="1012" y="204" width="182" height="2"/><rect x="1012" y="224" width="182" height="2"/><rect x="1012" y="244" width="182" height="2"/></g>
+    <rect x="946" y="282" width="270" height="122" rx="10" fill="#0b1220" stroke="#1f2b40"/>
+    <circle cx="962" cy="302" r="4" fill="#f97316"/><text x="973" y="306" font-size="13" font-weight="700" fill="#e5edf7">Demo topics</text><text x="1202" y="306" text-anchor="end" font-size="11" fill="#8ea3bf">2 of 3</text>
+    <text x="962" y="333" font-size="12" fill="#6f819b">✓  Sign in</text>
+    <rect x="955" y="343" width="252" height="24" rx="6" fill="#f97316"/><text x="962" y="359" font-size="12" font-weight="700" fill="#fff">2  Customers</text>
+    <text x="962" y="388" font-size="12" fill="#b9c7da">3  Invoices</text>
+  </g>
+  <text class="t" x="640" y="449" text-anchor="middle" font-size="14" fill="#a8a29e">They move away from the boxes by themselves. Drag them, unpin them, or send them to a second screen.</text>
+</svg>

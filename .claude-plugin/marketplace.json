@@ -1,0 +1,16 @@
+{
+  "name": "eydamson",
+  "owner": {
+    "name": "adamson vispo"
+  },
+  "metadata": {
+    "description": "Claude Code plugins by eydamson."
+  },
+  "plugins": [
+    {
+      "name": "demo-pilot",
+      "source": "./plugin",
+      "description": "Live demos of your web app, driven by Claude: numbered boxes, a topics panel, sketches and before/after views."
+    }
+  ]
+}

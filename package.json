@@ -1,0 +1,13 @@
+{
+  "name": "demo-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Live demos of your web app, driven by Claude.",
+  "license": "MIT",
+  "scripts": {
+    "setup": "node plugin/bin/demo-pilot.cjs setup",
+    "test": "node test/smoke.cjs",
+    "sample": "node test/serve.cjs"
+  },
+  "engines": { "node": ">=20" }
+}

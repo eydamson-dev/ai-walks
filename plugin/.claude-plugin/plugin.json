@@ -1,0 +1,10 @@
+{
+  "name": "demo-pilot",
+  "version": "0.1.0",
+  "description": "Live demos of your web app, driven by Claude: a visible browser, numbered boxes on every part discussed, a topics panel and sketches or the previous version beside the page.",
+  "author": { "name": "adamson vispo" },
+  "homepage": "https://github.com/eydamson-dev/demo-pilot",
+  "repository": "https://github.com/eydamson-dev/demo-pilot",
+  "license": "MIT",
+  "keywords": ["demo", "walkthrough", "review", "playwright", "electron", "claude-code"]
+}

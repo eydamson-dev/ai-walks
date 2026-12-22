@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Everyday Shop · Your cart</title>
+<style>
+  :root { --ink:#1f2937; --soft:#6b7280; --line:#e5e7eb; --blue:#1d4ed8 }
+  * { box-sizing:border-box } body { margin:0; font:17px/1.5 "Inter","Segoe UI","Noto Sans",Arial,sans-serif; color:var(--ink); background:#f6f7f9 }
+  header { background:#fff; border-bottom:1px solid var(--line); height:72px; padding:0 60px; display:flex; align-items:center; gap:34px; color:var(--soft) }
+  header b { font-size:22px; color:var(--blue); margin-right:auto } header strong { color:var(--ink) }
+  main { max-width:1280px; margin:0 auto; padding:34px 40px; display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:start }
+  h1 { grid-column:1/-1; margin:0; font-size:32px } .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:24px 28px }
+  .item { display:grid; grid-template-columns:84px 1fr auto; gap:22px; align-items:center; padding:18px 0; border-bottom:1px solid var(--line) } .item:last-child { border:0 }
+  .pic { width:84px; height:84px; border-radius:12px; background:#eef2ff; display:grid; place-items:center } .item small { display:block; color:var(--soft) } .item b { font-size:19px }
+  .line { display:flex; justify-content:space-between; padding:9px 0 } .off { color:#15803d; font-weight:600 }
+  .total { border-top:1px solid var(--line); margin-top:10px; padding-top:16px; font-size:26px; font-weight:700 }
+  label { display:block; font-weight:600; margin:16px 0 8px } .code { display:flex; gap:10px }
+  input { flex:1; min-width:0; font:inherit; height:48px; padding:0 14px; border:1px solid #cbd5e1; border-radius:9px; text-transform:uppercase }
+  button { font:inherit; font-weight:600; height:48px; padding:0 22px; border-radius:9px; border:1px solid #cbd5e1; background:#fff; color:var(--ink) }
+  .pay { width:100%; margin-top:20px; background:var(--blue); border-color:var(--blue); color:#fff } .new { display:none } body.v2 .new { display:block }
+</style>
+</head>
+<body>
+<header><b>Everyday Shop</b><span>Products</span><span>Orders</span><strong>Cart (2)</strong></header>
+<main>
+  <h1>Your cart</h1>
+  <section class="card">
+    <div class="item"><div class="pic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.8"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4.5" height="7" rx="2"/><rect x="17" y="14" width="4.5" height="7" rx="2"/></svg></div><div><b>Headphones</b><small>Black · quantity 1</small></div><b>$80.00</b></div>
+    <div class="item"><div class="pic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="1.8"><rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M9.5 5h2"/></svg></div><div><b>Phone case</b><small>Clear · quantity 1</small></div><b>$20.00</b></div>
+  </section>
+  <section class="card" id="summary">
+    <div class="line"><span>Items</span><span>$100.00</span></div>
+    <div class="line"><span>Delivery</span><span>Free</span></div>
+    <div id="discounts"></div>
+    <div class="new" id="promo"><label for="code">Discount code</label><div class="code"><input id="code" autocomplete="off"><button id="apply">Apply</button></div></div>
+    <div class="line total" id="totalline"><span>Total</span><span id="total">$100.00</span></div>
+    <button class="pay">Pay now</button>
+  </section>
+</main>
+<script>
+  // "#v2" is the cart with the new discount code. It has a bug on purpose: the same code works again and again.
+  document.body.classList.toggle("v2", location.hash === "#v2");
+  let sum = 100;
+  document.getElementById("apply").onclick = () => {
+    const field = document.getElementById("code");
+    if (field.value.trim().toUpperCase() !== "SAVE50" || sum <= 0) return;
+    sum -= 50;
+    document.getElementById("discounts").insertAdjacentHTML("beforeend", '<div class="line off"><span>SAVE50 · half off</span><span>−$50.00</span></div>');
+    document.getElementById("total").textContent = `$${sum.toFixed(2)}`;
+    field.value = "";
+  };
+</script>
+</body></html>

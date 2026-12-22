@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Acme Desk (Demo Pilot sample app)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #111827; display: flex; min-height: 100vh; }
+  nav { width: 230px; background: #f8fafc; border-right: 1px solid #e5e7eb; padding: 20px 14px; }
+  nav b { display: block; font-size: 18px; margin-bottom: 18px; }
+  nav a { display: block; padding: 8px 10px; border-radius: 8px; color: #374151; text-decoration: none; }
+  nav a.on { background: #e5e7eb; font-weight: 600; }
+  .wrap { flex: 1; display: flex; flex-direction: column; }
+  header { height: 56px; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; padding: 0 24px; color: #6b7280; }
+  main { padding: 24px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: #6b7280; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; }
+  .card .n { font-size: 24px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; border: 1px solid #e5e7eb; border-radius: 10px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+  th { background: #f9fafb; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #dcfce7; color: #166534; }
+  .tag.off { background: #fee2e2; color: #991b1b; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 0; background: #111827; color: #fff; cursor: pointer; }
+  .key { margin-top: 20px; display: flex; gap: 10px; align-items: center; }
+  .key code { padding: 8px 12px; background: #f3f4f6; border-radius: 8px; }
+</style>
+</head>
+<body>
+<nav><b>Acme Desk</b><a class="on" href="#">Customers</a><a href="#">Invoices</a><a href="#">Settings</a></nav>
+<div class="wrap">
+  <header>Customers</header>
+  <main>
+    <h1>Customers</h1>
+    <div class="sub">Everyone who bought from you this year.</div>
+    <div class="cards">
+      <div class="card"><div>Active</div><div class="n">128</div></div>
+      <div class="card"><div>Paused</div><div class="n">9</div></div>
+      <div class="card"><div>New this month</div><div class="n">14</div></div>
+    </div>
+    <table>
+      <thead><tr><th>Name</th><th>Plan</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Demo Bakery</td><td>Basic</td><td><span class="tag">Active</span></td><td><button>Open</button></td></tr>
+        <tr><td>Demo Bakery</td><td>Pro</td><td><span class="tag off">Paused</span></td><td><button>Open</button></td></tr>
+        <tr><td>Demo Garage</td><td>Pro</td><td><span class="tag">Active</span></td><td><button>Open</button></td></tr>
+      </tbody>
+    </table>
+    <div class="key">API key <code data-secret id="secret">sk_live_DO_NOT_SHOW_1234567890</code></div>
+  </main>
+</div>
+<script>
+  // "#v2" shows the next version of this page, so the "before" view has something to compare (Demo Pilot example).
+  if (location.hash === "#v2") {
+    document.querySelector(".cards").insertAdjacentHTML(
+      "afterend",
+      '<div id="search" style="display:flex;gap:10px;margin-bottom:14px"><input placeholder="Search customers" style="flex:1;font:inherit;padding:8px 12px;border:1px solid #d1d5db;border-radius:8px"><select style="font:inherit;padding:8px;border:1px solid #d1d5db;border-radius:8px"><option>All plans</option></select></div>',
+    );
+    document.querySelector("thead tr th:nth-child(3)").insertAdjacentHTML("afterend", "<th>Last order</th>");
+    ["Dec 20", "Nov 2", "Dec 21"].forEach((d, i) =>
+      document.querySelectorAll("tbody tr")[i].children[2].insertAdjacentHTML("afterend", `<td>${d}</td>`),
+    );
+  }
+</script>
+</body>
+</html>

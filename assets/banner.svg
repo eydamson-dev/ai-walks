@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="Demo Pilot: Claude flies the demo, you make the calls">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#f3e8d8" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf1"/>
+      <stop offset="1" stop-color="#fff3e2"/>
+    </linearGradient>
+    <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#7c2d12" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <style>
+    .t { font-family: "Inter", "Segoe UI", "Helvetica Neue", "Noto Sans", Arial, sans-serif; }
+    .route { stroke-dasharray: 2 10; animation: fly 2.4s linear infinite; }
+    @keyframes fly { to { stroke-dashoffset: -48; } }
+    .blink { animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+    @media (prefers-reduced-motion: reduce) { .route, .blink { animation: none; } }
+  </style>
+
+  <rect width="1280" height="400" rx="28" fill="url(#sky)"/>
+  <rect width="1280" height="400" rx="28" fill="url(#grid)" opacity=".8"/>
+  <rect x="10" y="10" width="1260" height="380" rx="22" fill="none" stroke="#f97316" stroke-width="2.5" stroke-dasharray="10 8"/>
+
+  <!-- Title -->
+  <g class="t">
+    <text x="72" y="96" font-size="17" font-weight="700" letter-spacing="4" fill="#ea580c">NOW BOARDING · YOUR NEW FEATURE</text>
+    <text x="68" y="186" font-size="96" font-weight="800" letter-spacing="-3" fill="#1c1917">Demo Pilot</text>
+    <text x="72" y="238" font-size="29" fill="#57534e">Claude flies the demo. <tspan font-weight="700" fill="#1c1917">You make the calls.</tspan></text>
+    <g transform="translate(72 282)" font-size="15" font-weight="600">
+      <rect width="168" height="36" rx="18" fill="#1c1917"/><text x="84" y="24" text-anchor="middle" fill="#fff">numbered boxes</text>
+      <rect x="180" width="150" height="36" rx="18" fill="#fff" stroke="#e7e5e4"/><text x="255" y="24" text-anchor="middle" fill="#1c1917">topics panel</text>
+      <rect x="342" width="170" height="36" rx="18" fill="#fff" stroke="#e7e5e4"/><text x="427" y="24" text-anchor="middle" fill="#1c1917">sketch · before</text>
+    </g>
+  </g>
+
+  <!-- Flight route from the title to the screen -->
+  <path class="route" d="M600 330 C 660 330, 640 120, 742 110" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(736 100) rotate(-12)">
+    <path d="M0 10 L26 0 L10 24 L8 14 Z" fill="#f97316"/>
+  </g>
+
+  <!-- The browser being demoed -->
+  <g filter="url(#lift)">
+    <rect x="770" y="58" width="440" height="286" rx="16" fill="#fff" stroke="#e7e5e4"/>
+    <rect x="770" y="58" width="440" height="38" rx="16" fill="#fafaf9"/>
+    <rect x="770" y="80" width="440" height="16" fill="#fafaf9"/>
+    <circle cx="794" cy="77" r="6" fill="#fca5a5"/><circle cx="814" cy="77" r="6" fill="#fde68a"/><circle cx="834" cy="77" r="6" fill="#86efac"/>
+    <rect x="858" y="68" width="250" height="18" rx="9" fill="#f5f5f4"/>
+    <rect x="770" y="96" width="96" height="248" fill="#fafaf9"/>
+    <g fill="#e7e5e4"><rect x="786" y="114" width="62" height="10" rx="5"/><rect x="786" y="136" width="48" height="10" rx="5"/><rect x="786" y="158" width="56" height="10" rx="5"/></g>
+    <rect x="884" y="112" width="150" height="16" rx="6" fill="#1c1917"/>
+    <g fill="#f5f5f4" stroke="#e7e5e4"><rect x="884" y="142" width="98" height="52" rx="8"/><rect x="992" y="142" width="98" height="52" rx="8"/><rect x="1100" y="142" width="92" height="52" rx="8"/></g>
+    <g fill="#d6d3d1"><rect x="896" y="154" width="40" height="8" rx="4"/><rect x="1004" y="154" width="40" height="8" rx="4"/><rect x="1112" y="154" width="40" height="8" rx="4"/></g>
+    <g fill="#1c1917"><rect x="896" y="170" width="28" height="12" rx="3"/><rect x="1004" y="170" width="20" height="12" rx="3"/><rect x="1112" y="170" width="24" height="12" rx="3"/></g>
+    <g fill="#f5f5f4"><rect x="884" y="210" width="308" height="22" rx="5"/></g>
+    <g fill="#e7e5e4"><rect x="884" y="244" width="308" height="1"/><rect x="884" y="276" width="308" height="1"/><rect x="884" y="308" width="308" height="1"/></g>
+    <g fill="#d6d3d1"><rect x="896" y="254" width="70" height="10" rx="5"/><rect x="896" y="286" width="84" height="10" rx="5"/><rect x="896" y="318" width="60" height="10" rx="5"/></g>
+    <rect x="1140" y="250" width="44" height="18" rx="6" fill="#1c1917"/>
+    <rect x="1140" y="282" width="44" height="18" rx="6" fill="#1c1917"/>
+    <rect x="1040" y="254" width="44" height="12" rx="6" fill="#dcfce7"/>
+    <rect x="1040" y="286" width="44" height="12" rx="6" fill="#fee2e2"/>
+  </g>
+
+  <!-- Numbered boxes, the way Demo Pilot draws them -->
+  <g class="t" font-size="12" font-weight="800">
+    <rect x="878" y="136" width="320" height="64" rx="10" fill="none" stroke="#f97316" stroke-width="3"/>
+    <rect x="890" y="126" width="78" height="20" rx="10" fill="#f97316"/><text x="929" y="140" text-anchor="middle" fill="#fff">1  totals</text>
+    <rect x="1034" y="280" width="56" height="24" rx="8" fill="none" stroke="#f97316" stroke-width="3"/>
+    <rect x="1030" y="310" width="72" height="20" rx="10" fill="#f97316"/><text x="1066" y="324" text-anchor="middle" fill="#fff">2  paused</text>
+  </g>
+  <circle class="blink" cx="1196" cy="77" r="6" fill="#f97316"/>
+</svg>
