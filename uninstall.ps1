@@ -5,6 +5,8 @@
 
 & {
   function Log($m) { Write-Host "==> $m" }
+  # Claude Code's installer puts it here without always adding the folder to PATH.
+  if (-not (Get-Command claude -ErrorAction SilentlyContinue) -and (Test-Path (Join-Path $HOME ".local\bin\claude.exe"))) { $env:PATH += ";" + (Join-Path $HOME ".local\bin") }
   if (Get-Command claude -ErrorAction SilentlyContinue) {
     claude plugin uninstall ai-walks@eydamson 2>$null | Out-Null
     if ($LASTEXITCODE -eq 0) { Log "removed the plugin" } else { Log "the plugin was not installed" }
@@ -15,6 +17,11 @@
       if ($LASTEXITCODE -eq 0) { Log "removed the eydamson marketplace" }
     }
   }
+  # Claude Code keeps a copy of a removed plugin for a while: delete ours.
+  $claudeDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME ".claude" }
+  $cache = Join-Path $claudeDir "plugins\cache\eydamson"
+  if (Test-Path (Join-Path $cache "ai-walks")) { Remove-Item -Recurse -Force (Join-Path $cache "ai-walks") -ErrorAction SilentlyContinue }
+  if ((Test-Path $cache) -and -not (Get-ChildItem -Force $cache)) { Remove-Item -Force $cache }
   $local = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { Join-Path $HOME "AppData\Local" }
   $runtime = if ($env:AI_WALKS_HOME) { $env:AI_WALKS_HOME } else { Join-Path $local "ai-walks" }
   $pkg = Join-Path $runtime "package.json"

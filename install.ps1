@@ -18,6 +18,8 @@
 
   if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Die "Node.js 22.12 or newer is needed: https://nodejs.org" }
   if ([version](node -p "process.versions.node") -lt [version]"22.12.0") { Die "Node.js 22.12 or newer is needed (found $(node -v))" }
+  # Claude Code's installer puts it here without always adding the folder to PATH.
+  if (-not (Get-Command claude -ErrorAction SilentlyContinue) -and (Test-Path (Join-Path $HOME ".local\bin\claude.exe"))) { $env:PATH += ";" + (Join-Path $HOME ".local\bin") }
   if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { Die "Claude Code is not on PATH. Install it first: https://claude.com/claude-code" }
 
   $here = if ($PSCommandPath) { Split-Path -Parent $PSCommandPath } else { "" }

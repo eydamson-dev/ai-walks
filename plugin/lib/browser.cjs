@@ -85,6 +85,10 @@ async function start(cfg = loadConfig()) {
       `--user-data-dir=${profile}`,
       "--no-first-run",
       "--no-default-browser-check",
+      // Never ask the desktop keyring (nor the macOS keychain): where it is locked, as with automatic login,
+      // the browser waits for it and no page loads. The profile is a throwaway one inside the project.
+      "--password-store=basic",
+      "--use-mock-keychain",
       "--disable-infobars", // hides Chrome for Testing's "only for automated testing" bar
       ...size,
       cfg.appUrl + cfg.startPath,

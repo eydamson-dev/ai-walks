@@ -27,6 +27,8 @@ node -v >/dev/null 2>&1 || die "Node.js is installed but does not start: $(node 
 On a bare Debian or Ubuntu, this usually fixes it: sudo apt-get install -y libatomic1"
 node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 12) ? 0 : 1)' \
   || die "Node.js 22.12 or newer is needed (found $(node -v))"
+# Claude Code's installer puts it here without adding the folder to PATH (Ubuntu adds it at the next login).
+if ! command -v claude >/dev/null 2>&1 && [[ -x "$HOME/.local/bin/claude" ]]; then PATH="$HOME/.local/bin:$PATH"; fi
 command -v claude >/dev/null 2>&1 \
   || die "Claude Code is not on PATH. Install it first: https://claude.com/claude-code"
 

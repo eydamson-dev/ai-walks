@@ -18,6 +18,10 @@ function home() {
 // Chromium goes in our own folder too, so the uninstallers remove it and no other Playwright shares it.
 // Set before playwright-core loads: it reads this once.
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.join(home(), "browsers");
+// On Linux the browser keeps crash reports in ~/.config whatever its profile is: keep those with us too.
+if (process.platform === "linux") process.env.CHROME_CONFIG_HOME ||= path.join(home(), "config");
+// The panel app's own data (Electron would use a shared "Electron" folder that no uninstaller may delete).
+process.env.AI_WALKS_PANELS_DATA ||= path.join(home(), "panels-data");
 
 function load(name) {
   const req = require("node:module").createRequire(path.join(home(), "package.json"));

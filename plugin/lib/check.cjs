@@ -88,7 +88,7 @@ async function checkBrowser() {
       const pages = await fetch(`http://127.0.0.1:${port}/json/list`).then((r) => r.json(), () => []);
       return pages.some((p) => p.title === "ai-walks-ok");
     };
-    const args = ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run"];
+    const args = ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--password-store=basic", "--use-mock-keychain"];
     const url = `http://127.0.0.1:${server.address().port}/`;
     const { ok, log } = await attempt(file, [...args, url], process.env, loaded, 30000);
     if (ok) return null;
