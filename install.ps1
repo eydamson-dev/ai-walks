@@ -65,7 +65,10 @@
   if ($env:AI_WALKS_WITH_VOICE -eq "1") {
     Log "installing AI Talks for voice"
     try { irm https://github.com/eydamson-dev/ai-talks/releases/latest/download/install.ps1 -UseBasicParsing | iex }
-    catch { Log "warning: AI Talks did not install; AI Walks works without it" }
+    catch {
+      Write-Host $_.Exception.Message
+      Log "warning: AI Talks did not install (see above); AI Walks works without it"
+    }
   }
 
   Log "AI Walks is installed."

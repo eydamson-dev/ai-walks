@@ -88,7 +88,7 @@ if [[ "${AI_WALKS_WITH_VOICE:-}" == "1" ]]; then
   if [[ "$(uname -s)" == "Linux" ]]; then
     log "installing AI Talks for voice"
     curl -fsSL https://github.com/eydamson-dev/ai-talks/releases/latest/download/install.sh | bash \
-      || log "warning: AI Talks did not install; AI Walks works without it"
+      || log "warning: AI Talks did not install (see above); AI Walks works without it"
   else
     log "AI Talks is not available on macOS yet; skipped voice"
   fi
