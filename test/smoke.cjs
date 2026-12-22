@@ -1,5 +1,5 @@
 // End-to-end check on the sample app: browser, numbered boxes, caption, sketch overlay, secret masking, both panels.
-//   node test/smoke.cjs            (needs "demo-pilot setup" once, and a desktop: on Linux CI use xvfb-run)
+//   node test/smoke.cjs            (needs "ai-walks setup" once, and a desktop: on Linux CI use xvfb-run)
 "use strict";
 const { spawn, execFileSync } = require("node:child_process");
 const fs = require("node:fs");
@@ -8,12 +8,12 @@ const assert = require("node:assert/strict");
 
 const ROOT = path.join(__dirname, "..");
 const APP = path.join(ROOT, "examples", "sample-app");
-const CLI = path.join(ROOT, "plugin", "bin", "demo-pilot.cjs");
-const OUT = path.join(APP, ".runs", "demo-pilot");
+const CLI = path.join(ROOT, "plugin", "bin", "ai-walks.cjs");
+const OUT = path.join(APP, ".runs", "ai-walks");
 const env = { ...process.env, SAMPLE_PORT: "4599" };
 const cli = (...args) => execFileSync(process.execPath, [CLI, ...args], { cwd: APP, env, encoding: "utf8" });
 const panelsUrl = (out = OUT) => `http://127.0.0.1:${fs.readFileSync(path.join(out, "panels.port"), "utf8")}`;
-const OTHER = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "demo-pilot-other-")); // a second project
+const OTHER = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "ai-walks-other-")); // a second project
 const other = (...args) => execFileSync(process.execPath, [CLI, ...args], { cwd: OTHER, env, encoding: "utf8" });
 const results = [];
 const check = (name, fn) => {
@@ -42,7 +42,7 @@ async function main() {
         ]);
         await cap("Customers, with three numbered parts.");
         await shot("smoke-marks");
-        const boxes = await page.locator("div.demo-pilot-num").count();
+        const boxes = await page.locator("div.ai-walks-num").count();
         const r = await page.locator("#secret").boundingBox();
         const png = (await page.screenshot({ clip: r, mask: [page.locator("[data-secret]")], maskColor: "#111827" })).toString("base64");
         const masked = await page.evaluate(async (b64) => {
@@ -55,7 +55,7 @@ async function main() {
         await clear();
         await sketch({ title: "Customers, simpler", subtitle: "Made-up data.", html: "<div style='padding:20px;background:#fff;border:1px solid #e5e7eb;border-radius:8px'>One list, no cards.</div>", footer: "<b>Changed:</b> the cards go." });
         await shot("smoke-sketch");
-        const sk = await page.locator("#demo-pilot-sketch").boundingBox();
+        const sk = await page.locator("#ai-walks-sketch").boundingBox();
         const pixel = async (file, pt) => page.evaluate(async ({ b64, pt }) => {
           const img = new Image(); img.src = "data:image/png;base64," + b64; await img.decode();
           const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
@@ -79,7 +79,7 @@ async function main() {
           [3, page.locator("#pw"), "Password"],
         ]);
         const hidden = await page.evaluate(() => {
-          const labels = [...document.querySelectorAll(".demo-pilot-num")].filter((e) => e.textContent).map((e) => e.getBoundingClientRect());
+          const labels = [...document.querySelectorAll(".ai-walks-num")].filter((e) => e.textContent).map((e) => e.getBoundingClientRect());
           const walk = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
           let area = 0;
           while (walk.nextNode()) {
@@ -204,8 +204,8 @@ async function main() {
     cli("pin", "all", "on");
 
     // Two projects at once: each has its own browser and panels, and closing one leaves the other alone.
-    const OUT2 = path.join(fs.realpathSync(OTHER), ".runs", "demo-pilot");
-    fs.copyFileSync(path.join(APP, "demo-pilot.config.cjs"), path.join(OTHER, "demo-pilot.config.cjs"));
+    const OUT2 = path.join(fs.realpathSync(OTHER), ".runs", "ai-walks");
+    fs.copyFileSync(path.join(APP, "ai-walks.config.cjs"), path.join(OTHER, "ai-walks.config.cjs"));
     other("start");
     other("topics", "Another project");
     const mine = JSON.parse(fs.readFileSync(path.join(OUT, "browser.json"), "utf8"));
@@ -217,7 +217,7 @@ async function main() {
       assert.deepEqual(b.state.topics.list, ["Another project"]);
     });
     const borrowed = execFileSync(process.execPath, [CLI, "stop"], {
-      cwd: OTHER, env: { ...env, DEMO_PILOT_BROWSER_PORT: String(mine.port) }, encoding: "utf8",
+      cwd: OTHER, env: { ...env, AI_WALKS_BROWSER_PORT: String(mine.port) }, encoding: "utf8",
     });
     check("stop leaves a browser it did not start", () => assert.match(borrowed, /left open/));
     other("stop");

@@ -1,11 +1,11 @@
 {
-  "name": "demo-pilot",
+  "name": "ai-walks",
   "version": "0.1.0",
   "private": true,
-  "description": "Live demos of your web app, driven by Claude.",
+  "description": "Live AI walkthroughs and demos of your web app, for Claude Code.",
   "license": "MIT",
   "scripts": {
-    "setup": "node plugin/bin/demo-pilot.cjs setup",
+    "setup": "node plugin/bin/ai-walks.cjs setup",
     "test": "node test/smoke.cjs",
     "sample": "node test/serve.cjs"
   },

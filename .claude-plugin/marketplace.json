@@ -8,9 +8,9 @@
   },
   "plugins": [
     {
-      "name": "demo-pilot",
+      "name": "ai-walks",
       "source": "./plugin",
-      "description": "Live demos of your web app, driven by Claude: numbered boxes, a topics panel, sketches and before/after views."
+      "description": "Live AI walkthroughs and demos of your web app, for Claude Code: numbered boxes, a topics panel, sketches and before/after views."
     }
   ]
 }

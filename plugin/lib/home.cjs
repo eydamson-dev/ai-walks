@@ -1,4 +1,4 @@
-// Where Demo Pilot keeps its own runtime (the browser driver and Electron), outside every project.
+// Where AI Walks keeps its own runtime (the browser driver and Electron), outside every project.
 "use strict";
 const fs = require("node:fs");
 const os = require("node:os");
@@ -8,11 +8,11 @@ const { execFileSync } = require("node:child_process");
 const VERSIONS = { "playwright-core": "1.66.1", electron: "45.8.2" };
 
 function home() {
-  if (process.env.DEMO_PILOT_HOME) return process.env.DEMO_PILOT_HOME;
+  if (process.env.AI_WALKS_HOME) return process.env.AI_WALKS_HOME;
   if (process.platform === "win32")
-    return path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "demo-pilot");
-  if (process.platform === "darwin") return path.join(os.homedir(), "Library", "Caches", "demo-pilot");
-  return path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache"), "demo-pilot");
+    return path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local"), "ai-walks");
+  if (process.platform === "darwin") return path.join(os.homedir(), "Library", "Caches", "ai-walks");
+  return path.join(process.env.XDG_CACHE_HOME || path.join(os.homedir(), ".cache"), "ai-walks");
 }
 
 // Chromium goes in our own folder too, so the uninstallers remove it and no other Playwright shares it.
@@ -24,7 +24,7 @@ function load(name) {
   try {
     return req(name);
   } catch {
-    throw new Error(`${name} is missing: run "node <plugin>/bin/demo-pilot.cjs setup" once`);
+    throw new Error(`${name} is missing: run "node <plugin>/bin/ai-walks.cjs setup" once`);
   }
 }
 
@@ -43,7 +43,7 @@ function setup() {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(
     path.join(dir, "package.json"),
-    JSON.stringify({ name: "demo-pilot-runtime", private: true, dependencies: VERSIONS }, null, 2),
+    JSON.stringify({ name: "ai-walks-runtime", private: true, dependencies: VERSIONS }, null, 2),
   );
   const npm = process.platform === "win32" ? "npm.cmd" : "npm";
   console.log(`installing into ${dir} …`);

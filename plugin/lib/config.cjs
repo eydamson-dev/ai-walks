@@ -1,9 +1,9 @@
-// Reads the project's settings: demo-pilot.config.cjs (or .claude/demo-pilot.config.cjs) in the project root.
+// Reads the project's settings: ai-walks.config.cjs (or .claude/ai-walks.config.cjs) in the project root.
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
 
-const NAMES = ["demo-pilot.config.cjs", ".claude/demo-pilot.config.cjs", "demo-pilot.config.js"];
+const NAMES = ["ai-walks.config.cjs", ".claude/ai-walks.config.cjs", "ai-walks.config.js"];
 
 /** The project root: the nearest folder upward with a settings file, else the git root, else the current folder. */
 function findRoot(start = process.cwd()) {
@@ -21,7 +21,7 @@ function findRoot(start = process.cwd()) {
 const DEFAULTS = {
   appUrl: "http://localhost:3000",
   startPath: "/",
-  outDir: ".runs/demo-pilot",
+  outDir: ".runs/ai-walks",
   // null: each project gets free ports of its own, so two demos can run at once. A number: always that port.
   browserPort: null,
   panelsPort: null,
@@ -41,8 +41,8 @@ function loadConfig(root = findRoot()) {
   const cfg = { ...DEFAULTS, ...own, root, file: file || null };
   cfg.appUrl = String(cfg.appUrl).replace(/\/$/, "");
   cfg.out = path.resolve(root, cfg.outDir);
-  if (process.env.DEMO_PILOT_BROWSER_PORT) cfg.browserPort = Number(process.env.DEMO_PILOT_BROWSER_PORT);
-  if (process.env.DEMO_PILOT_PANELS_PORT) cfg.panelsPort = Number(process.env.DEMO_PILOT_PANELS_PORT);
+  if (process.env.AI_WALKS_BROWSER_PORT) cfg.browserPort = Number(process.env.AI_WALKS_BROWSER_PORT);
+  if (process.env.AI_WALKS_PANELS_PORT) cfg.panelsPort = Number(process.env.AI_WALKS_PANELS_PORT);
   return cfg;
 }
 

@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+Published for a few hours on 2026-12-22 as *Demo Pilot*. If you installed that, remove it and install AI Walks.
+
 - `demo` and `sketch` skills for Claude Code.
 - Visible browser (Chromium through Playwright), opened maximized, driven one screen at a time.
 - Numbered boxes on every part discussed, with readable labels and warnings for parts that are missing or too big.

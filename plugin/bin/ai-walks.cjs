@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// Demo Pilot command line. Run it from the project you demo (it finds demo-pilot.config.cjs upward).
+// AI Walks command line. Run it from the project you demo (it finds ai-walks.config.cjs upward).
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
 const home = require("../lib/home.cjs");
 const { loadConfig } = require("../lib/config.cjs");
 
-const HELP = `demo-pilot <command>
+const HELP = `ai-walks <command>
 
   setup                       install the browser driver, Chromium and Electron (once per computer)
   doctor                      show the runtime, the project settings and what is running
-  init                        write a starter demo-pilot.config.cjs in this project
+  init                        write a starter ai-walks.config.cjs in this project
   start                       open the visible browser on the app
-  stop                        close the browser and the panels that demo-pilot opened
+  stop                        close the browser and the panels that ai-walks opened
   topics "<t1>" "<t2>" …      show the topics panel (without topics: show it again after it was closed)
   topic <n>                   highlight topic n (earlier ones get a tick)
   sketch <image> [title]      show an image in the sketch panel, to compare with the page
@@ -24,7 +24,7 @@ const HELP = `demo-pilot <command>
 Screens are driven by small scripts: see the demo skill, or
   require("${path.join(__dirname, "..", "lib", "browser.cjs").replace(/\\/g, "/")}").run(async ({ open, marks, cap, shot }) => { … })`;
 
-const STARTER = `// Demo Pilot settings for this project. https://github.com/eydamson-dev/demo-pilot
+const STARTER = `// AI Walks settings for this project. https://github.com/eydamson-dev/ai-walks
 module.exports = {
   appUrl: "http://localhost:3000", // the app you demo
   startPath: "/", // first page the browser opens
@@ -76,16 +76,16 @@ async function main() {
   const [cmd, ...args] = process.argv.slice(2);
   if (cmd === "setup") return home.setup();
   if (cmd === "init") {
-    const file = path.join(process.cwd(), "demo-pilot.config.cjs");
+    const file = path.join(process.cwd(), "ai-walks.config.cjs");
     if (fs.existsSync(file)) return console.log(`${file} already exists`);
     const guess = guessAppUrl(process.cwd());
     fs.writeFileSync(file, STARTER.replace('appUrl: "http://localhost:3000", // the app you demo',
       `appUrl: "${guess.url}", // the app you demo (guessed from ${guess.why}: check it)`));
     console.log(`app address guessed: ${guess.url} (${guess.why}). Change appUrl if it is wrong.`);
     const ignore = path.join(process.cwd(), ".gitignore");
-    const has = fs.existsSync(ignore) && fs.readFileSync(ignore, "utf8").split(/\r?\n/).includes(".runs/demo-pilot/");
-    if (!has) fs.appendFileSync(ignore, `${fs.existsSync(ignore) ? "\n" : ""}# Demo Pilot: scripts, screenshots, browser profile\n.runs/demo-pilot/\n`);
-    return console.log(`wrote ${file}${has ? "" : " and added .runs/demo-pilot/ to .gitignore"}`);
+    const has = fs.existsSync(ignore) && fs.readFileSync(ignore, "utf8").split(/\r?\n/).includes(".runs/ai-walks/");
+    if (!has) fs.appendFileSync(ignore, `${fs.existsSync(ignore) ? "\n" : ""}# AI Walks: scripts, screenshots, browser profile\n.runs/ai-walks/\n`);
+    return console.log(`wrote ${file}${has ? "" : " and added .runs/ai-walks/ to .gitignore"}`);
   }
   if (!cmd || cmd === "help" || cmd === "--help") return console.log(HELP);
   const cfg = loadConfig();
@@ -93,7 +93,7 @@ async function main() {
   const panels = require("../lib/panels-client.cjs");
   const need = () => {
     if (!home.installed()) {
-      console.log('The runtime is not installed yet: run "demo-pilot setup" once.');
+      console.log('The runtime is not installed yet: run "ai-walks setup" once.');
       process.exit(1);
     }
   };

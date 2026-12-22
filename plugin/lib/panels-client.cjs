@@ -46,14 +46,14 @@ async function ensure(cfg) {
   if (await isUp(cfg)) return;
   const args = [path.join(__dirname, "panels", "main.cjs")];
   // Wayland decides where windows go and keeps none on top; under XWayland both work.
-  if (process.platform === "linux" && process.env.WAYLAND_DISPLAY && !process.env.DEMO_PILOT_NATIVE_WAYLAND)
+  if (process.platform === "linux" && process.env.WAYLAND_DISPLAY && !process.env.AI_WALKS_NATIVE_WAYLAND)
     args.push("--ozone-platform=x11");
   const env = {
     ...process.env,
-    DEMO_PILOT_PANELS_PORT: String(cfg.panelsPort || 0),
-    DEMO_PILOT_PANELS_PORT_FILE: portFile(cfg),
-    DEMO_PILOT_PANELS_OWNER: cfg.out,
-    DEMO_PILOT_PANELS_LAYOUT: JSON.stringify(cfg.panels || {}),
+    AI_WALKS_PANELS_PORT: String(cfg.panelsPort || 0),
+    AI_WALKS_PANELS_PORT_FILE: portFile(cfg),
+    AI_WALKS_PANELS_OWNER: cfg.out,
+    AI_WALKS_PANELS_LAYOUT: JSON.stringify(cfg.panels || {}),
   };
   delete env.ELECTRON_RUN_AS_NODE;
   fs.mkdirSync(cfg.out, { recursive: true });

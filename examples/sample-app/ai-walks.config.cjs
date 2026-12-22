@@ -3,7 +3,7 @@ module.exports = {
   appUrl: `http://127.0.0.1:${process.env.SAMPLE_PORT || 4599}`,
   startPath: "/",
   contentSelector: "main",
-  outDir: ".runs/demo-pilot",
+  outDir: ".runs/ai-walks",
   notes: "demo-notes/<id>.md",
   sketches: "demo-notes/sketches/",
 };

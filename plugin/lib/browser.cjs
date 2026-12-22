@@ -1,5 +1,5 @@
-// The visible browser Demo Pilot drives, and the helpers a demo script gets.
-//   demo-pilot start | stop
+// The visible browser AI Walks drives, and the helpers a demo script gets.
+//   ai-walks start | stop
 //   require("<plugin>/lib/browser.cjs").run(async ({ page, open, marks, cap, shot, sketch }) => { … });
 "use strict";
 const { spawn } = require("node:child_process");
@@ -16,7 +16,7 @@ const DEFAULT_MASK = [
   // Also while "Show password" turns the field into plain text.
   ":is(input[name*=password i],input[id*=password i],input[autocomplete*=password i]):not([type=checkbox],[type=radio],[type=hidden],[type=button],[type=submit])",
   "[data-secret]",
-  "[data-demo-pilot-mask]",
+  "[data-ai-walks-mask]",
   "[autocomplete='one-time-code']",
 ];
 
@@ -108,7 +108,7 @@ async function stop(cfg = loadConfig()) {
   await panels.stop(cfg).catch(() => undefined);
   const running = await find(cfg);
   if (running && !running.own) return console.log("browser: not started by this project's demo, left open");
-  if (!running && !readRecord(cfg)) return console.log("browser: not started by demo-pilot");
+  if (!running && !readRecord(cfg)) return console.log("browser: not started by ai-walks");
   if (running) {
     const { chromium } = load("playwright-core");
     const browser = await chromium.connectOverCDP(`http://127.0.0.1:${running.port}`);
@@ -121,10 +121,10 @@ async function stop(cfg = loadConfig()) {
 
 /** Runs in the page: tags every password field for good, so it stays hidden when "Show password" makes it plain text. */
 function tagPasswords() {
-  if (window.__demoPilotPasswords) return;
-  window.__demoPilotPasswords = true;
-  const tag = (e) => e.setAttribute("data-demo-pilot-mask", "");
-  const scan = () => document.querySelectorAll("input[type=password]:not([data-demo-pilot-mask])").forEach(tag);
+  if (window.__aiWalksPasswords) return;
+  window.__aiWalksPasswords = true;
+  const tag = (e) => e.setAttribute("data-ai-walks-mask", "");
+  const scan = () => document.querySelectorAll("input[type=password]:not([data-ai-walks-mask])").forEach(tag);
   scan();
   new MutationObserver((changes) => {
     for (const c of changes) if (c.type === "attributes" && /^password$/i.test(c.oldValue || "")) tag(c.target);
@@ -137,7 +137,7 @@ async function drawMarks(page, cfg, items) {
   const warnings = [];
   await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => undefined);
   await page.evaluate(() => {
-    document.querySelectorAll(".demo-pilot-num").forEach((e) => e.remove());
+    document.querySelectorAll(".ai-walks-num").forEach((e) => e.remove());
   });
   const found = [];
   for (const [n, loc, label, side] of items) {
@@ -177,8 +177,8 @@ async function drawMarks(page, cfg, items) {
     if (box.width > view.width * 0.95 || box.height > view.height * 0.8)
       warnings.push(`box ${n} (${label ?? ""}): too big (${Math.round(box.width)}x${Math.round(box.height)}): pick a smaller part`);
     if (box.y + box.height < 0 || box.y > view.height) warnings.push(`box ${n} (${label ?? ""}): off screen`);
-    else if (box.y + box.height > view.height - 100 && (await page.locator("#demo-pilot-cap").count())) {
-      await page.evaluate(() => document.getElementById("demo-pilot-cap")?.remove());
+    else if (box.y + box.height > view.height - 100 && (await page.locator("#ai-walks-cap").count())) {
+      await page.evaluate(() => document.getElementById("ai-walks-cap")?.remove());
       warnings.push(`box ${n} (${label ?? ""}): reached the caption, so the caption was hidden`);
     }
     boxes.push({ n, box, label, side });
@@ -203,7 +203,7 @@ async function drawMarks(page, cfg, items) {
       while (walk.nextNode()) {
         const node = walk.currentNode;
         const el = node.parentElement;
-        if (!node.data.trim() || !el || el.closest("script,style,noscript,.demo-pilot-num")) continue;
+        if (!node.data.trim() || !el || el.closest("script,style,noscript,.ai-walks-num")) continue;
         if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
         const range = document.createRange();
         range.selectNodeContents(node);
@@ -214,11 +214,11 @@ async function drawMarks(page, cfg, items) {
         const x = box.x + sx;
         const y = box.y + sy;
         const o = document.createElement("div");
-        o.className = "demo-pilot-num";
+        o.className = "ai-walks-num";
         o.style.cssText = `position:absolute;left:${x - 3}px;top:${y - 3}px;width:${box.width + 6}px;height:${box.height + 6}px;border:2.5px solid ${color};border-radius:8px;z-index:2147483000;pointer-events:none;box-sizing:border-box`;
         document.body.append(o);
         const t = document.createElement("div");
-        t.className = "demo-pilot-num";
+        t.className = "ai-walks-num";
         t.textContent = label ? `${n}  ${label}` : String(n);
         t.style.cssText = `position:absolute;left:0;top:0;background:${color};color:#fff;font:700 12px system-ui,sans-serif;padding:3px 8px;border-radius:999px;z-index:2147483001;pointer-events:none;white-space:nowrap`;
         document.body.append(t);
@@ -266,7 +266,7 @@ async function drawMarks(page, cfg, items) {
 /** Tells the panels which parts of the screen to keep clear: the boxes, their labels and the caption. */
 async function movePanels(page, cfg) {
   const seen = await page.evaluate(() => ({
-    boxes: [...document.querySelectorAll(".demo-pilot-num,#demo-pilot-cap")].map((e) => {
+    boxes: [...document.querySelectorAll(".ai-walks-num,#ai-walks-cap")].map((e) => {
       const { x, y, width, height } = e.getBoundingClientRect();
       return { x, y, width, height, weight: e.textContent ? 3 : 1 };
     }),
@@ -309,7 +309,7 @@ async function run(steps, cfg = loadConfig()) {
   const { chromium } = load("playwright-core");
   const running = await find(cfg);
   if (!running) {
-    console.log('ERROR the browser is not running: run "demo-pilot start" first');
+    console.log('ERROR the browser is not running: run "ai-walks start" first');
     process.exit(1);
   }
   const browser = await chromium.connectOverCDP(`http://127.0.0.1:${running.port}`);
@@ -324,17 +324,17 @@ async function run(steps, cfg = loadConfig()) {
       for (const el of document.querySelectorAll(sels.join(","))) {
         const r = el.getBoundingClientRect();
         const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        if (top && top.closest("#demo-pilot-sketch")) el.setAttribute("data-demo-pilot-covered", "");
-        else el.removeAttribute("data-demo-pilot-covered");
+        if (top && top.closest("#ai-walks-sketch")) el.setAttribute("data-ai-walks-covered", "");
+        else el.removeAttribute("data-ai-walks-covered");
       }
     }, selectors);
-    const mask = [page.locator(`:is(${selectors.join(",")}):not([data-demo-pilot-covered])`)];
+    const mask = [page.locator(`:is(${selectors.join(",")}):not([data-ai-walks-covered])`)];
     const file = path.join(cfg.out, `${name}.png`);
     const buf = await page.screenshot({ path: file, mask, maskColor: "#111827" });
     if (cfg.history !== false && page.url().startsWith(cfg.appUrl)) {
       // Kept for the next demo's "before" view. Only clean pictures: no boxes, caption or sketch on them.
       const clean = await page.evaluate(
-        () => !document.querySelector(".demo-pilot-num,#demo-pilot-cap,#demo-pilot-sketch"),
+        () => !document.querySelector(".ai-walks-num,#ai-walks-cap,#ai-walks-sketch"),
       );
       if (clean) {
         const dir = path.join(cfg.out, "history", pageKey(page.url()));
@@ -391,15 +391,15 @@ async function run(steps, cfg = loadConfig()) {
     /** Removes the boxes, the caption and a sketch overlay. */
     clear: () =>
       page.evaluate(() =>
-        document.querySelectorAll(".demo-pilot-num,#demo-pilot-cap,#demo-pilot-sketch").forEach((e) => e.remove()),
+        document.querySelectorAll(".ai-walks-num,#ai-walks-cap,#ai-walks-sketch").forEach((e) => e.remove()),
       ),
     /** One-line caption at the bottom of the page. */
     cap: async (text) => {
       await page.evaluate((value) => {
-        let bar = document.getElementById("demo-pilot-cap");
+        let bar = document.getElementById("ai-walks-cap");
         if (!bar) {
           bar = document.createElement("div");
-          bar.id = "demo-pilot-cap";
+          bar.id = "ai-walks-cap";
           bar.style.cssText =
             "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;width:78%;max-width:1050px;background:#111827;color:#fff;font:600 22px/1.4 system-ui,sans-serif;padding:16px 26px;border-radius:14px;text-align:center;pointer-events:none";
           document.body.appendChild(bar);
@@ -425,9 +425,9 @@ async function run(steps, cfg = loadConfig()) {
       };
       await page.evaluate(
         ({ title, subtitle, html, footer, note, geo }) => {
-          document.getElementById("demo-pilot-sketch")?.remove();
+          document.getElementById("ai-walks-sketch")?.remove();
           const o = document.createElement("div");
-          o.id = "demo-pilot-sketch";
+          o.id = "ai-walks-sketch";
           o.style.cssText = `position:fixed;left:${geo.left}px;right:16px;top:${geo.top}px;bottom:104px;z-index:2147483000;overflow:hidden;background:#fffdf7;border:2px dashed #f97316;border-radius:10px;padding:16px 22px 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#09090b;box-sizing:border-box;display:flex;flex-direction:column`;
           o.innerHTML = `
             <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">

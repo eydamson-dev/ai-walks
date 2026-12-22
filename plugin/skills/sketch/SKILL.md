@@ -1,10 +1,10 @@
 ---
 name: sketch
-description: Draw an accurate, app-styled sketch (mockup) of a proposed screen or change over the real running page in the Demo Pilot browser - cream box with a dashed orange border and a SKETCH ONLY - NOT BUILT badge, the app's own menu still visible, made-up data and a short footer - and save it when accepted. Use when the user asks for a sketch, mockup or drawing of a UI idea during a demo or review.
+description: Draw an accurate, app-styled sketch (mockup) of a proposed screen or change over the real running page in the AI Walks browser - cream box with a dashed orange border and a SKETCH ONLY - NOT BUILT badge, the app's own menu still visible, made-up data and a short footer - and save it when accepted. Use when the user asks for a sketch, mockup or drawing of a UI idea during a demo or review.
 argument-hint: "<what to draw>"
 ---
 
-# Demo Pilot: sketch
+# AI Walks: sketch
 
 Draw the proposed screen **over the real page**, so the app's menu and top bar show where it lives. Never a standalone
 wireframe. Always look at the screenshot and fix wrapping or clipping before you show it.

@@ -1,4 +1,4 @@
-// Demo Pilot panels: borderless, always-on-top windows beside the browser (Electron main process).
+// AI Walks panels: borderless, always-on-top windows beside the browser (Electron main process).
 // Started by panels-client.cjs; takes commands on http://127.0.0.1:<port>.
 //   POST /topics {list, current, title}   POST /topic {n}   POST /sketch {file, title}   POST /hide-sketch
 //   POST /avoid {boxes, view}   POST /quit   GET /state
@@ -11,9 +11,9 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { place, placePair, placeBeside, corners } = require("./place.cjs");
 
-const port = Number(process.env.DEMO_PILOT_PANELS_PORT || 0); // 0: any free one, written to the port file
-const owner = process.env.DEMO_PILOT_PANELS_OWNER || null; // the project these panels belong to
-const layout = JSON.parse(process.env.DEMO_PILOT_PANELS_LAYOUT || "{}");
+const port = Number(process.env.AI_WALKS_PANELS_PORT || 0); // 0: any free one, written to the port file
+const owner = process.env.AI_WALKS_PANELS_OWNER || null; // the project these panels belong to
+const layout = JSON.parse(process.env.AI_WALKS_PANELS_LAYOUT || "{}");
 const linux = process.platform === "linux";
 
 app.disableHardwareAcceleration(); // tiny static windows: avoids GPU trouble on remote and virtual displays
@@ -238,7 +238,7 @@ function makeWindow(kind, bounds) {
     resizable: true,
     hasShadow: !linux,
     show: false,
-    title: kind === "topics" ? "Demo Pilot · topics" : "Demo Pilot · sketch",
+    title: kind === "topics" ? "AI Walks · topics" : "AI Walks · sketch",
     webPreferences: { sandbox: true, contextIsolation: true, preload: path.join(__dirname, "preload.cjs") },
   });
   if (state.pinned[kind]) win.setAlwaysOnTop(true, "floating");
@@ -406,7 +406,7 @@ app.whenReady().then(() => {
   });
   server.on("error", () => app.exit(1)); // the port is taken: another panels app already runs
   server.listen(port, "127.0.0.1", () => {
-    const file = process.env.DEMO_PILOT_PANELS_PORT_FILE;
+    const file = process.env.AI_WALKS_PANELS_PORT_FILE;
     if (file) fs.writeFileSync(file, String(server.address().port));
   });
 });

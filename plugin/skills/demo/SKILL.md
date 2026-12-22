@@ -4,7 +4,7 @@ description: Give a live, spoken-style demo of new work in a visible browser, on
 argument-hint: "<what to demo; empty = the latest changes>"
 ---
 
-# Demo Pilot: demo
+# AI Walks: demo
 
 Target: **$ARGUMENTS**. Empty: the latest changes in the project (in git: the current branch against its base). Unclear (several candidates, or no new work
 found): ask one short question.
@@ -13,10 +13,10 @@ The viewer sees what was built, asks questions and decides what to keep, change 
 remove. Starting a demo approves using the app on this computer's development setup. It approves nothing else: no code
 changes, no deletion of data, nothing sent outside this computer.
 
-**Tool.** `T = node <this skill's base directory>/../../bin/demo-pilot.cjs`, run from the project. `T doctor` shows the
+**Tool.** `T = node <this skill's base directory>/../../bin/ai-walks.cjs`, run from the project. `T doctor` shows the
 runtime, the project settings and what is running; `T setup` installs the runtime once per computer; `T init` writes a
-starter `demo-pilot.config.cjs` (app address, sign-in, where notes go). Screens are driven by small scripts in the
-project's demo folder (the settings' `outDir`, default `.runs/demo-pilot/`, git-ignored):
+starter `ai-walks.config.cjs` (app address, sign-in, where notes go). Screens are driven by small scripts in the
+project's demo folder (the settings' `outDir`, default `.runs/ai-walks/`, git-ignored):
 
 ```js
 require("<this skill's base directory>/../../lib/browser.cjs").run(async ({ page, open, marks, cap, shot, sketch,
@@ -93,7 +93,7 @@ the open question.
 ## Finish
 
 1. Offer to remove the demo data you listed. Put back anything you switched for a failure case.
-2. `T stop` closes the browser and the panels that Demo Pilot opened (nothing else).
+2. `T stop` closes the browser and the panels that AI Walks opened (nothing else).
 3. Save the notes and accepted sketches the way the project keeps such files (ask when unsure).
 4. Summarise: what to fix now, the rest of the list, and what comes next.
 
