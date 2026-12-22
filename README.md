@@ -28,9 +28,11 @@ Code review shows you the diff. **It doesn't show you the product.** AI Walks is
 [Claude Code](https://claude.com/claude-code) that turns "it's done, please review" into a guided tour of your web app.
 You watch, ask questions, and say what to keep, change or remove. Works with any web app you can open in a browser.
 
+https://github.com/user-attachments/assets/45e3f3b4-65ed-4664-ab8e-f86c4f4260ac
+
 <p align="center">
-  <a href="assets/ai-walks.mp4"><img src="assets/ai-walks-preview.gif" alt="AI Walks on a shopping cart: numbered boxes on the new discount code, a bug found live when the code is used twice, a sketch of the fix, and the topics panel" width="100%"></a>
-  <br><sub>A scripted run on a small sample shop: the reviewer asks one question, and it uncovers a bug. <a href="assets/ai-walks.mp4"><b>▶ Watch it with sound</b></a> (about a minute).</sub>
+  <sub>Press play, with sound (about a minute). A scripted run on a small sample shop: the reviewer asks one question, and it uncovers a bug.<br>
+  No player here? <a href="assets/ai-walks.mp4">Open the video file</a>.</sub>
 </p>
 
 ## Quick start
