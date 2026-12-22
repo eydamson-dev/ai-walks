@@ -24,6 +24,10 @@ if [[ -f "$RUNTIME/package.json" ]] && grep -q '"ai-walks-runtime"' "$RUNTIME/pa
 elif [[ -d "$RUNTIME" ]]; then
   log "left $RUNTIME alone: it does not look like AI Walks's runtime"
 fi
+if [[ -f /etc/apparmor.d/ai-walks ]]; then
+  log "one system file is left, from allowing the browser sandbox. Remove it with:"
+  log "  sudo apparmor_parser -R /etc/apparmor.d/ai-walks; sudo rm /etc/apparmor.d/ai-walks"
+fi
 log "AI Walks is removed. Restart Claude Code."
 }
 

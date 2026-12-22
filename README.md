@@ -35,13 +35,13 @@ You watch, ask questions, and say what to keep, change or remove. Works with any
 
 ## Quick start
 
-You need **Claude Code** and **Node.js 20 or newer**, on Linux, macOS or Windows.
+You need **Claude Code** and **Node.js 22.12 or newer**, on Linux, macOS or Windows.
 
-> Tested on Linux so far. macOS and Windows are built in but not yet tried on real machines: please report what you find.
+> Tested on Linux and Windows 11. macOS is built in but not yet tried on a real machine: please report what you find.
 
 **1. Install.** Pick one way.
 
-Option A, one command in your terminal. It installs the plugin and downloads the browser it uses (about 300 MB to download, 750 MB on disk).
+Option A, one command in your terminal. It installs the plugin and downloads the browser it uses (300 to 500 MB to download, about 1 GB on disk).
 
 ```bash
 # Linux and macOS
@@ -207,6 +207,7 @@ node <plugin folder>/bin/ai-walks.cjs doctor
 |---|---|
 | The browser opens the wrong address | change `appUrl` in the settings file |
 | "The runtime is not installed yet" | ask Claude to *"set up AI Walks"*, or run the installer again |
+| The browser or the panels don't open | run the installer again: at the end it opens both once and tells you what is missing and how to add it (system libraries, or the browser sandbox on Ubuntu) |
 | Two demos at the same time | nothing to set: each project gets its own browser and panels, on free ports. `AI_WALKS_BROWSER_PORT` and `AI_WALKS_PANELS_PORT` pick fixed ones |
 | The panels hide something you need | unpin them with their pin button, or say "unpin the panels" |
 | Linux: the panels don't stay on top | AI Walks runs them through XWayland for this; make sure XWayland is installed |
@@ -248,7 +249,7 @@ If you are an AI coding agent asked to install or use AI Walks:
 
 - **Install (non-interactive):** run `install.sh` (or `install.ps1` on Windows) from this repository, or
   `claude plugin marketplace add eydamson-dev/ai-walks && claude plugin install ai-walks@eydamson`. Requires
-  Node.js 20+.
+  Node.js 22.12+.
 - **Run a demo:** use the `ai-walks:demo` skill and follow its `SKILL.md`. For a sketch, the `ai-walks:sketch`
   skill.
 - **Command line:** `node <plugin root>/bin/ai-walks.cjs <command>`, run from the project being demoed. Commands:

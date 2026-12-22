@@ -19,8 +19,18 @@
   $runtime = if ($env:AI_WALKS_HOME) { $env:AI_WALKS_HOME } else { Join-Path $local "ai-walks" }
   $pkg = Join-Path $runtime "package.json"
   if ((Test-Path $pkg) -and ((Get-Content $pkg -Raw) -match '"ai-walks-runtime"')) {
-    Remove-Item -Recurse -Force $runtime
-    Log "deleted $runtime"
+    # A demo that is still open keeps its files locked: close our own browser and panels (nothing else runs from there).
+    $inside = (Resolve-Path $runtime).Path.TrimEnd("\") + "\"
+    $open = @(Get-Process | Where-Object { $_.Path -and $_.Path.StartsWith($inside, [StringComparison]::OrdinalIgnoreCase) })
+    if ($open) { Log "closing the open demo"; $open | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 2 }
+    # package.json goes last: it is how a second run recognises the folder.
+    Get-ChildItem -Force $runtime | Where-Object { $_.Name -ne "package.json" } | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+    if (Get-ChildItem -Force $runtime | Where-Object { $_.Name -ne "package.json" }) {
+      Log "could not delete everything in ${runtime}: a file is in use. Close Claude Code and run this again."
+    } else {
+      Remove-Item -Recurse -Force $runtime
+      Log "deleted $runtime"
+    }
   } elseif (Test-Path $runtime) {
     Log "left $runtime alone: it does not look like AI Walks's runtime"
   }
