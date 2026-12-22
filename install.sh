@@ -4,7 +4,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/eydamson-dev/ai-walks/main/install.sh | bash
 #
 # It adds the marketplace to Claude Code, installs the plugin, and downloads the browser and the
-# panel app (about 300 MB, kept outside your projects). From a clone, "bash install.sh" installs
+# panel app (300 to 500 MB, kept outside your projects). From a clone, "bash install.sh" installs
 # that clone instead of GitHub.
 #
 # Environment:
@@ -22,9 +22,13 @@ main() {
 MARKET="eydamson"
 PLUGIN="ai-walks@$MARKET"
 
-command -v node >/dev/null 2>&1 || die "Node.js 20 or newer is needed: https://nodejs.org"
-node -e 'process.exit(+process.versions.node.split(".")[0] >= 20 ? 0 : 1)' \
-  || die "Node.js 20 or newer is needed (found $(node -v))"
+command -v node >/dev/null 2>&1 || die "Node.js 22.12 or newer is needed: https://nodejs.org"
+node -v >/dev/null 2>&1 || die "Node.js is installed but does not start: $(node -v 2>&1 | head -n 1)
+On a bare Debian or Ubuntu, this usually fixes it: sudo apt-get install -y libatomic1"
+node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 12) ? 0 : 1)' \
+  || die "Node.js 22.12 or newer is needed (found $(node -v))"
+# Claude Code's installer puts it here without adding the folder to PATH (Ubuntu adds it at the next login).
+if ! command -v claude >/dev/null 2>&1 && [[ -x "$HOME/.local/bin/claude" ]]; then PATH="$HOME/.local/bin:$PATH"; fi
 command -v claude >/dev/null 2>&1 \
   || die "Claude Code is not on PATH. Install it first: https://claude.com/claude-code"
 
@@ -39,6 +43,7 @@ elif [[ -n "$script_dir" && -f "$script_dir/.claude-plugin/marketplace.json" ]];
   log "using the clone in $SOURCE"
 else
   SOURCE="eydamson-dev/ai-walks"
+  command -v git >/dev/null 2>&1 || die "Git is needed to download the plugin: https://git-scm.com/downloads"
 fi
 
 markets="$(claude plugin marketplace list --json 2>/dev/null || echo '[]')"
@@ -73,7 +78,8 @@ if [[ "${AI_WALKS_SKIP_SETUP:-}" == "1" ]]; then
   log "skipped the browser download; the first demo does it"
 elif [[ -n "$ROOT" && -f "$ROOT/plugin/bin/ai-walks.cjs" ]]; then
   log "downloading the browser and the panel app (once per computer)"
-  node "$ROOT/plugin/bin/ai-walks.cjs" setup
+  node "$ROOT/plugin/bin/ai-walks.cjs" setup \
+    || die "the plugin is installed, but something above is missing on this computer. Fix it, then run this command again."
 else
   log "could not find the plugin's files; the first demo downloads the browser instead"
 fi

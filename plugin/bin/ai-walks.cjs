@@ -9,6 +9,7 @@ const { loadConfig } = require("../lib/config.cjs");
 const HELP = `ai-walks <command>
 
   setup                       install the browser driver, Chromium and Electron (once per computer)
+  check                       open the browser and the panel app once, and say what is missing on this computer
   doctor                      show the runtime, the project settings and what is running
   init                        write a starter ai-walks.config.cjs in this project
   start                       open the visible browser on the app
@@ -74,7 +75,11 @@ function guessAppUrl(root) {
 
 async function main() {
   const [cmd, ...args] = process.argv.slice(2);
-  if (cmd === "setup") return home.setup();
+  if (cmd === "setup" || cmd === "check") {
+    if (cmd === "setup") home.setup();
+    if (!(await require("../lib/check.cjs").check())) process.exit(1);
+    return console.log("ready");
+  }
   if (cmd === "init") {
     const file = path.join(process.cwd(), "ai-walks.config.cjs");
     if (fs.existsSync(file)) return console.log(`${file} already exists`);

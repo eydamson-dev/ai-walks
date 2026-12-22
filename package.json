@@ -9,5 +9,5 @@
     "test": "node test/smoke.cjs",
     "sample": "node test/serve.cjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=22.12" }
 }

@@ -15,7 +15,10 @@ const port = Number(process.env.AI_WALKS_PANELS_PORT || 0); // 0: any free one, 
 const owner = process.env.AI_WALKS_PANELS_OWNER || null; // the project these panels belong to
 const layout = JSON.parse(process.env.AI_WALKS_PANELS_LAYOUT || "{}");
 const linux = process.platform === "linux";
+// GNOME announces every window shown without focus ("... is ready") and gives it a dock icon, unless it is a toolbar.
+const gnome = linux && /gnome/i.test(process.env.XDG_CURRENT_DESKTOP || "");
 
+if (process.env.AI_WALKS_PANELS_DATA) app.setPath("userData", process.env.AI_WALKS_PANELS_DATA);
 app.disableHardwareAcceleration(); // tiny static windows: avoids GPU trouble on remote and virtual displays
 app.on("window-all-closed", () => {}); // stay alive between topics
 
@@ -231,6 +234,7 @@ function makeWindow(kind, bounds) {
   const win = new BrowserWindow({
     ...bounds,
     frame: false,
+    ...(gnome && { type: "toolbar" }),
     transparent: !linux, // some Linux compositors draw transparent windows black
     backgroundColor: linux ? "#0b1220" : "#00000000",
     alwaysOnTop: state.pinned[kind],
