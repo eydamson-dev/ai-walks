@@ -31,7 +31,7 @@ You watch, ask questions, and say what to keep, change or remove. Works with any
 https://github.com/user-attachments/assets/45e3f3b4-65ed-4664-ab8e-f86c4f4260ac
 
 <p align="center">
-  <sub>Press play, with sound (about a minute). A scripted run on a small sample shop: the reviewer asks one question, and it uncovers a bug.<br>
+  <sub>Press play and turn the sound on: GitHub starts it muted (about a minute). A scripted run on a small sample shop: the reviewer asks one question, and it uncovers a bug.<br>
   No player here? <a href="assets/ai-walks.mp4">Open the video file</a>.</sub>
 </p>
 
